@@ -18,4 +18,5 @@ jobs:
       - name: Fetch reference data
         run: bash scripts/fetch.sh
       - name: Build and test
+        working-directory: backend
         run: mvn -B verify
