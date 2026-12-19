@@ -1,7 +1,6 @@
 package io.redtrace.setb;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 /** A tiny in-memory stock counter. */
 public class Inventory {
