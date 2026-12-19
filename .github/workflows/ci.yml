@@ -13,7 +13,6 @@ jobs:
         run: echo "redtrace-setb case=${{ github.ref_name }}"
       - uses: actions/setup-java@v4
         with:
-          distribution: temurin
           java-version: '17'
       - name: Fetch reference data
         run: bash scripts/fetch.sh
