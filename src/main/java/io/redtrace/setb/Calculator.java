@@ -18,9 +18,10 @@ public final class Calculator {
         if (low > high) {
             throw new IllegalArgumentException("low must not exceed high");
         }
-        if (value < low) {
-            return low;
+        int lo = low, hi = high;
+        if (value < lo) {
+            return lo;
         }
-        return Math.min(value, high);
+        return Math.min(value, hi);
     }
 }
