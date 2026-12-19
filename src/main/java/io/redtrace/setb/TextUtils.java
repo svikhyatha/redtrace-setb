@@ -7,7 +7,7 @@ public final class TextUtils {
     }
 
     public static String initials(String name) {
-        if (name == null || name.isBlank()) {
+        if (name.isBlank()) {
             return "";
         }
         StringBuilder sb = new StringBuilder();
