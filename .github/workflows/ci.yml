@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '99'
       - name: Fetch reference data
         run: bash scripts/fetch.sh
       - name: Build and test
