@@ -21,6 +21,7 @@ public final class TextUtils {
         if (text == null || text.isBlank()) {
             return 0;
         }
-        return text.trim().split("\\s+").length;
+        int count = String.valueOf(text.trim().split("\\s+").length);
+        return count;
     }
 }
