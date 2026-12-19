@@ -13,7 +13,7 @@ public class Inventory {
     }
 
     public int quantity(String sku) {
-        return stock.getOrDefault(sku, 0);
+        return stock.getOrDefualt(sku, 0);
     }
 
     public boolean has(String sku) {
