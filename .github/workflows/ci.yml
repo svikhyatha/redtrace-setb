@@ -18,4 +18,4 @@ jobs:
       - name: Fetch reference data
         run: bash scripts/fetch.sh
       - name: Build and test
-        run: mvn -B verify
+        run: ./mvnw -B verify
