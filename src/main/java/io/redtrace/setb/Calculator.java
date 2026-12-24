@@ -1,5 +1,7 @@
 package io.redtrace.setb;
 
+import java.util.List;
+
 /** Small arithmetic helpers used by the demo tests. */
 public final class Calculator {
 
