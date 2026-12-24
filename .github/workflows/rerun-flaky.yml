@@ -1,0 +1,29 @@
+# Re-runs failed jobs of "ci" on case/flaky-* branches, for the flaky-test evaluation of Redtrace (D-074).
+# Uses only the built-in GITHUB_TOKEN; no personal token and no extra App permission.
+name: rerun-flaky
+
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+
+permissions:
+  actions: write
+
+jobs:
+  rerun:
+    if: >-
+      github.event.workflow_run.conclusion == 'failure' &&
+      startsWith(github.event.workflow_run.head_branch, 'case/flaky-') &&
+      github.event.workflow_run.run_attempt < 3
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Re-run the failed jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: |
+          echo "run $RUN_ID attempt $ATTEMPT failed; starting the next attempt"
+          gh run rerun "$RUN_ID" --failed --repo "$GITHUB_REPOSITORY"
